@@ -155,6 +155,13 @@
     h2 { margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.06em; }
     .section-copy { max-width: 520px; }
     .section-note { margin-top: 22px; color: #98a0b5; font-size: .9rem; line-height: 1.6; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 560px; margin: 28px auto 0; }
+    .gallery-card { min-height: 150px; aspect-ratio: 1.45; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; box-shadow: 0 12px 30px rgba(50,65,125,.1); transition: transform 180ms ease; }
+    .gallery-card:hover { transform: translateY(-4px) rotate(-1deg); }
+    .gallery-card--sunrise { background: radial-gradient(circle at 70% 30%, #fff2b2 0 9%, transparent 10%), linear-gradient(145deg,#ffbd91,#f47d9b 55%,#7769cf); }
+    .gallery-card--violet { background: radial-gradient(circle at 28% 68%, #c5bdff 0 12%, transparent 13%), linear-gradient(135deg,#5a78e8,#9365d7 55%,#e28bc2); }
+    .gallery-card--meadow { background: radial-gradient(circle at 68% 34%, #f5ffb0 0 8%, transparent 9%), linear-gradient(145deg,#b8e6c7,#63b9ad 52%,#597fc9); }
+    .gallery-card--dusk { background: radial-gradient(circle at 35% 30%, #ffe4bd 0 7%, transparent 8%), linear-gradient(135deg,#f6a6bc,#bb79cc 52%,#657bd4); }
 
     @keyframes arrive {
       from { opacity: 0; transform: translateY(14px) scale(.99); }
@@ -164,6 +171,10 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
+    @media (max-width: 480px) {
+      .gallery-grid { gap: 10px; }
+      .gallery-card { min-height: 110px; border-radius: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -172,6 +183,7 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
     <section id="home" aria-labelledby="home-title">
@@ -186,6 +198,18 @@
       <h2 id="about-title"><span>Curiosity starts here.</span></h2>
       <p class="section-copy">This is a small corner of the web built to celebrate fresh starts, curious ideas, and the fun of making something new.</p>
       <div class="section-note">Thanks for stopping by. Take a look around, and feel free to say hello.</div>
+    </section>
+    <section class="content-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="badge"><span class="sparkle" aria-hidden="true">✦</span> A few bright moments</div>
+      <h2 id="gallery-title"><span>A little gallery.</span></h2>
+      <p class="section-copy">A collection of colors and shapes to bring a little inspiration to your day.</p>
+      <div class="gallery-grid" aria-label="Abstract color gallery">
+        <div class="gallery-card gallery-card--sunrise" role="img" aria-label="Warm sunrise colors"></div>
+        <div class="gallery-card gallery-card--violet" role="img" aria-label="Violet and blue gradient"></div>
+        <div class="gallery-card gallery-card--meadow" role="img" aria-label="Soft green meadow colors"></div>
+        <div class="gallery-card gallery-card--dusk" role="img" aria-label="Pink and purple dusk colors"></div>
+      </div>
+      <div class="section-note">Abstract artwork made with CSS, so the gallery works without external image files.</div>
     </section>
     <section class="content-section" id="contact" aria-labelledby="contact-title">
       <div class="badge"><span class="sparkle" aria-hidden="true">✦</span> Get in touch</div>
