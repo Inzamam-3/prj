@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Gallery — A Fresh Start</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: #19213b;
+      background: #f5f7ff;
+      --muted: #69738e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 15% 18%, rgba(157,194,255,.35), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(218,181,255,.35), transparent 32%),
+        #f5f7ff;
+    }
+
+    main {
+      width: min(100%, 760px);
+      padding: clamp(32px, 7vw, 64px);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 30px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 28px 90px rgba(50,65,125,.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .badge, nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 14px;
+      border: 1px solid #e8ebf7;
+      border-radius: 999px;
+      background: #fff;
+      color: #58627e;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .badge { letter-spacing: .08em; text-transform: uppercase; }
+    .sparkle { color: #f3a53b; margin-right: 8px; }
+
+    h1 {
+      margin: 26px 0 14px;
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -.07em;
+      color: transparent;
+      background: linear-gradient(110deg, #536de8, #8b64df 55%, #d06db0);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    p {
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.75;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 30px auto 0;
+      max-width: 560px;
+    }
+
+    .art {
+      aspect-ratio: 1.45;
+      min-height: 140px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(50,65,125,.1);
+      transition: transform 180ms ease;
+    }
+
+    .art:hover { transform: translateY(-4px) rotate(-1deg); }
+
+    .sunrise {
+      background:
+        radial-gradient(circle at 70% 30%, #fff2b2 0 9%, transparent 10%),
+        linear-gradient(145deg, #ffbd91, #f47d9b 55%, #7769cf);
+    }
+
+    .violet {
+      background:
+        radial-gradient(circle at 28% 68%, #c5bdff 0 12%, transparent 13%),
+        linear-gradient(135deg, #5a78e8, #9365d7 55%, #e28bc2);
+    }
+
+    .meadow {
+      background:
+        radial-gradient(circle at 68% 34%, #f5ffb0 0 8%, transparent 9%),
+        linear-gradient(145deg, #b8e6c7, #63b9ad 52%, #597fc9);
+    }
+
+    .dusk {
+      background:
+        radial-gradient(circle at 35% 30%, #ffe4bd 0 7%, transparent 8%),
+        linear-gradient(135deg, #f6a6bc, #bb79cc 52%, #657bd4);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    nav a:hover { transform: translateY(-2px); border-color: #b9c2fa; }
+    nav a:focus-visible { outline: 3px solid #aeb9ff; outline-offset: 3px; }
+
+    @media (max-width: 480px) {
+      .gallery { gap: 10px; }
+      .art { min-height: 110px; border-radius: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge"><span class="sparkle" aria-hidden="true">✦</span> A few bright moments</div>
+    <h1>A little gallery.</h1>
+    <p>A collection of colors and shapes to bring a little inspiration to your day.</p>
+
+    <div class="gallery" aria-label="Abstract color gallery">
+      <div class="art sunrise" role="img" aria-label="Warm sunrise colors"></div>
+      <div class="art violet" role="img" aria-label="Violet and blue colors"></div>
+      <div class="art meadow" role="img" aria-label="Soft green meadow colors"></div>
+      <div class="art dusk" role="img" aria-label="Pink and purple dusk colors"></div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </main>
+</body>
+</html>
